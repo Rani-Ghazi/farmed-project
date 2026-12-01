@@ -29,6 +29,7 @@ export type Database = {
           status: Database["public"]["Enums"]["donor_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           contact_method?: string
@@ -85,6 +86,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           beneficiaries?: number | null
           completion_date?: string | null
@@ -138,6 +140,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -173,6 +176,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -217,7 +221,7 @@ export type Database = {
           org_type: string
           phone: string
           project_type: Database["public"]["Enums"]["project_type"]
-          service_answers: Json
+          service_answers: NonNullable<Json>
           site_images: string[]
           state: string
           status: Database["public"]["Enums"]["request_status"]
@@ -225,6 +229,7 @@ export type Database = {
           video_path: string | null
           village: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           contact_name: string
@@ -242,7 +247,7 @@ export type Database = {
           org_type: string
           phone: string
           project_type: Database["public"]["Enums"]["project_type"]
-          service_answers?: Json
+          service_answers?: NonNullable<Json>
           site_images?: string[]
           state: string
           status?: Database["public"]["Enums"]["request_status"]
@@ -267,7 +272,7 @@ export type Database = {
           org_type?: string
           phone?: string
           project_type?: Database["public"]["Enums"]["project_type"]
-          service_answers?: Json
+          service_answers?: NonNullable<Json>
           site_images?: string[]
           state?: string
           status?: Database["public"]["Enums"]["request_status"]
@@ -303,6 +308,7 @@ export type Database = {
           updated_at: string
           village: string | null
         }
+        ComputedFields: never
         Insert: {
           beneficiaries?: number | null
           cover_image?: string | null
@@ -384,6 +390,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -426,6 +433,7 @@ export type Database = {
           whatsapp: string | null
           youtube: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           email?: string | null
@@ -461,6 +469,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -480,8 +489,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_exists: { Args: never; Returns: boolean }
-      claim_first_admin: { Args: never; Returns: boolean }
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       grant_admin_by_email: { Args: { _email: string }; Returns: boolean }
       has_role: {
         Args: {
@@ -491,7 +500,7 @@ export type Database = {
         Returns: boolean
       }
       list_admins: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           email: string
