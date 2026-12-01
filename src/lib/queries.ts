@@ -21,7 +21,7 @@ export const servicesQuery = queryOptions({
 });
 
 export const PROJECT_CARD_FIELDS =
-  "id,slug,title,project_type,state,locality,village,short_description,estimated_cost,currency,beneficiaries,status,cover_image,is_featured,project_date";
+  "id,slug,title,project_type,state,locality,village,short_description,estimated_cost,currency,beneficiaries,status,cover_image,is_featured,project_date,target_amount,received_amount,accepts_support";
 
 export const publicProjectsQuery = queryOptions({
   queryKey: ["projects", "public"],
@@ -54,4 +54,5 @@ export type ProjectCardData = {
   id: string; slug: string; title: string; project_type: string; state: string | null; locality: string | null;
   village: string | null; short_description: string | null; estimated_cost: number | null; currency: string;
   beneficiaries: number | null; status: string; cover_image: string | null; is_featured: boolean; project_date: string | null;
+  target_amount: number | null; received_amount: number; accepts_support: boolean;
 };

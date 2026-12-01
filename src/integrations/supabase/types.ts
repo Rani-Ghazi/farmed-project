@@ -14,6 +14,67 @@ export type Database = {
   }
   public: {
     Tables: {
+      contributions: {
+        Row: {
+          admin_notes: string | null
+          amount: number
+          contributed_at: string
+          created_at: string
+          donor_name: string
+          donor_request_id: string | null
+          email: string | null
+          id: string
+          phone: string
+          project_id: string
+          status: Database["public"]["Enums"]["contribution_status"]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_notes?: string | null
+          amount: number
+          contributed_at?: string
+          created_at?: string
+          donor_name: string
+          donor_request_id?: string | null
+          email?: string | null
+          id?: string
+          phone: string
+          project_id: string
+          status?: Database["public"]["Enums"]["contribution_status"]
+          updated_at?: string
+        }
+        Update: {
+          admin_notes?: string | null
+          amount?: number
+          contributed_at?: string
+          created_at?: string
+          donor_name?: string
+          donor_request_id?: string | null
+          email?: string | null
+          id?: string
+          phone?: string
+          project_id?: string
+          status?: Database["public"]["Enums"]["contribution_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contributions_donor_request_id_fkey"
+            columns: ["donor_request_id"]
+            isOneToOne: false
+            referencedRelation: "donor_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contributions_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       donor_requests: {
         Row: {
           admin_notes: string | null
@@ -284,12 +345,14 @@ export type Database = {
       }
       projects: {
         Row: {
+          accepts_support: boolean
           beneficiaries: number | null
           cover_image: string | null
           created_at: string
           currency: string
           description: string | null
           estimated_cost: number | null
+          funding_percentage: number | null
           id: string
           is_archived: boolean
           is_featured: boolean
@@ -298,24 +361,29 @@ export type Database = {
           need_reason: string | null
           project_date: string | null
           project_type: Database["public"]["Enums"]["project_type"]
+          received_amount: number
+          remaining_amount: number | null
           request_id: string | null
           service_id: string | null
           short_description: string | null
           slug: string
           state: string | null
           status: Database["public"]["Enums"]["request_status"]
+          target_amount: number | null
           title: string
           updated_at: string
           village: string | null
         }
         ComputedFields: never
         Insert: {
+          accepts_support?: boolean
           beneficiaries?: number | null
           cover_image?: string | null
           created_at?: string
           currency?: string
           description?: string | null
           estimated_cost?: number | null
+          funding_percentage?: never
           id?: string
           is_archived?: boolean
           is_featured?: boolean
@@ -324,23 +392,28 @@ export type Database = {
           need_reason?: string | null
           project_date?: string | null
           project_type: Database["public"]["Enums"]["project_type"]
+          received_amount?: number
+          remaining_amount?: never
           request_id?: string | null
           service_id?: string | null
           short_description?: string | null
           slug: string
           state?: string | null
           status?: Database["public"]["Enums"]["request_status"]
+          target_amount?: number | null
           title: string
           updated_at?: string
           village?: string | null
         }
         Update: {
+          accepts_support?: boolean
           beneficiaries?: number | null
           cover_image?: string | null
           created_at?: string
           currency?: string
           description?: string | null
           estimated_cost?: number | null
+          funding_percentage?: never
           id?: string
           is_archived?: boolean
           is_featured?: boolean
@@ -349,12 +422,15 @@ export type Database = {
           need_reason?: string | null
           project_date?: string | null
           project_type?: Database["public"]["Enums"]["project_type"]
+          received_amount?: number
+          remaining_amount?: never
           request_id?: string | null
           service_id?: string | null
           short_description?: string | null
           slug?: string
           state?: string | null
           status?: Database["public"]["Enums"]["request_status"]
+          target_amount?: number | null
           title?: string
           updated_at?: string
           village?: string | null
@@ -507,10 +583,12 @@ export type Database = {
           user_id: string
         }[]
       }
+      recalc_project_funding: { Args: { _project: string }; Returns: undefined }
       revoke_admin: { Args: { _user_id: string }; Returns: undefined }
     }
     Enums: {
       app_role: "admin"
+      contribution_status: "pending" | "confirmed" | "rejected"
       donor_status: "new" | "contacted" | "following" | "completed"
       project_type:
         | "cooler"
@@ -658,6 +736,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin"],
+      contribution_status: ["pending", "confirmed", "rejected"],
       donor_status: ["new", "contacted", "following", "completed"],
       project_type: [
         "cooler",

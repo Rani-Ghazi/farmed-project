@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { ContributionsPanel } from "@/components/admin/ContributionsPanel";
 import { IMAGE_TYPES, MAX_IMAGE_MB, MAX_VIDEO_MB, removeFile, uploadFile, VIDEO_TYPES } from "@/lib/media";
 import { PROJECT_STATUSES, PROJECT_TYPES, slugify, SUDAN_STATES } from "@/lib/constants";
 import type { RequestStatus } from "@/lib/constants";
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/_authenticated/admin/projects/$id")({ com
 const empty = {
   title: "", project_type: "cooler", state: "", locality: "", village: "", short_description: "", description: "",
   need_reason: "", estimated_cost: "", beneficiaries: "", status: "published" as RequestStatus, is_published: false,
-  is_featured: false, project_date: "",
+  is_featured: false, project_date: "", target_amount: "", accepts_support: true,
 };
 
 function ProjectEditor() {
@@ -57,6 +58,7 @@ function ProjectEditor() {
       short_description: p.short_description ?? "", description: p.description ?? "", need_reason: p.need_reason ?? "",
       estimated_cost: p.estimated_cost?.toString() ?? "", beneficiaries: p.beneficiaries?.toString() ?? "",
       status: p.status, is_published: p.is_published, is_featured: p.is_featured, project_date: p.project_date ?? "",
+      target_amount: p.target_amount?.toString() ?? "", accepts_support: p.accepts_support,
     });
     setCover(p.cover_image);
     const media = p.project_media ?? [];
@@ -83,6 +85,8 @@ function ProjectEditor() {
         beneficiaries: form.beneficiaries ? Number(form.beneficiaries) : null,
         status: form.status, is_published: form.is_published, is_featured: form.is_featured,
         project_date: form.project_date || null, cover_image: coverPath,
+        target_amount: form.target_amount ? Number(form.target_amount) : form.estimated_cost ? Number(form.estimated_cost) : null,
+        accepts_support: form.accepts_support,
       };
       let projectId = id;
       if (isNew) {
@@ -180,7 +184,8 @@ function ProjectEditor() {
             </Field>
             <Field label="المحلية"><Input value={form.locality} onChange={set("locality")} /></Field>
             <Field label="المنطقة / القرية"><Input value={form.village} onChange={set("village")} /></Field>
-            <Field label="التكلفة التقديرية ($)"><Input type="number" min={0} dir="ltr" value={form.estimated_cost} onChange={set("estimated_cost")} /></Field>
+            <Field label="المبلغ المستهدف للتمويل (جنيه)"><Input type="number" min={0} dir="ltr" value={form.target_amount} onChange={set("target_amount")} placeholder="افتراضياً = التكلفة" /></Field>
+            <Field label="التكلفة التقديرية (جنيه)"><Input type="number" min={0} dir="ltr" value={form.estimated_cost} onChange={set("estimated_cost")} /></Field>
             <Field label="عدد المستفيدين"><Input type="number" min={0} dir="ltr" value={form.beneficiaries} onChange={set("beneficiaries")} /></Field>
             <Field label="تاريخ المشروع"><Input type="date" dir="ltr" value={form.project_date} onChange={set("project_date")} /></Field>
           </div>
@@ -239,7 +244,13 @@ function ProjectEditor() {
             <Switch checked={form.is_featured} onCheckedChange={(v) => setForm((f) => ({ ...f, is_featured: v }))} />
             <span className="flex items-center gap-1.5 text-sm font-semibold"><Star className="h-4 w-4 text-accent" /> مميز في الرئيسية</span>
           </label>
+          <label className="flex items-center gap-3">
+            <Switch checked={form.accepts_support} onCheckedChange={(v) => setForm((f) => ({ ...f, accepts_support: v }))} />
+            <span className="text-sm font-semibold">يستقبل الدعم</span>
+          </label>
         </section>
+
+        {!isNew && <ContributionsPanel projectId={id} />}
 
         <div className="flex flex-wrap gap-3">
           <Button size="lg" onClick={save} disabled={busy}>{busy && <Loader2 className="h-4 w-4 animate-spin" />} حفظ المشروع</Button>

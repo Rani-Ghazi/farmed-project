@@ -7,6 +7,8 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { EmptyState, ErrorState, LoadingState, StatusBadge } from "@/components/site/common";
 import { MediaImage, MediaVideo } from "@/components/site/media";
 import { SupportDialog } from "@/components/site/SupportDialog";
+import { FundingProgress } from "@/components/site/FundingProgress";
+import { acceptsSupport, computeFunding } from "@/lib/funding";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatMoney, formatNumber, projectTypeLabel, requestStatusLabel } from "@/lib/constants";
 
@@ -97,6 +99,7 @@ function ProjectDetail() {
             <div className="rounded-lg border bg-card p-6 shadow-card">
               <p className="text-sm text-muted-foreground">التكلفة التقديرية</p>
               <p className="mt-1 font-display text-3xl font-bold text-primary">{formatMoney(p.estimated_cost, p.currency)}</p>
+              {p.target_amount ? <div className="mt-5"><FundingProgress target={p.target_amount} received={p.received_amount} /></div> : null}
               <dl className="mt-6 space-y-3 border-t pt-5 text-sm">
                 <Row icon={Users} k="عدد المستفيدين" v={formatNumber(p.beneficiaries)} />
                 <Row icon={MapPin} k="الموقع" v={loc || "—"} />
@@ -106,6 +109,8 @@ function ProjectDetail() {
               <div className="mt-6">
                 {p.status === "completed" ? (
                   <p className="rounded-md bg-success/10 p-3 text-center text-sm font-semibold text-success">تم تنفيذ هذا المشروع بنجاح</p>
+                ) : !acceptsSupport(p) || computeFunding(p.target_amount, p.received_amount).complete ? (
+                  <p className="rounded-md bg-secondary p-3 text-center text-sm font-semibold">{computeFunding(p.target_amount, p.received_amount).complete ? "اكتمل تمويل هذا المشروع — شكراً للداعمين" : "هذا المشروع لا يستقبل الدعم حالياً"}</p>
                 ) : (
                   <SupportDialog projectId={p.id} projectTitle={p.title} />
                 )}

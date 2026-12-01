@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { MapPin, Users, Wallet } from "lucide-react";
 import { MediaImage } from "./media";
 import { StatusBadge } from "./common";
+import { FundingProgress } from "./FundingProgress";
 import { formatMoney, formatNumber, projectTypeLabel, requestStatusLabel } from "@/lib/constants";
 import type { ProjectCardData } from "@/lib/queries";
 
@@ -25,7 +26,8 @@ export function ProjectCard({ p }: { p: ProjectCardData }) {
           <StatusBadge status={p.status} label={requestStatusLabel(p.status)} />
         </div>
         {p.short_description && <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{p.short_description}</p>}
-        <dl className="mt-auto grid grid-cols-1 gap-2 border-t pt-4 text-sm">
+        <div className="mt-auto pt-4"><FundingProgress compact target={p.target_amount} received={p.received_amount} /></div>
+        <dl className="mt-4 grid grid-cols-1 gap-2 border-t pt-4 text-sm">
           {loc && <div className="flex items-center gap-2 text-muted-foreground"><MapPin className="h-4 w-4 text-primary" />{loc}</div>}
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2"><Wallet className="h-4 w-4 text-primary" /><b>{formatMoney(p.estimated_cost, p.currency)}</b></span>
