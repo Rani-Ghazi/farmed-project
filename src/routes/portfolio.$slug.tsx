@@ -6,7 +6,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { EmptyState, ErrorState, LoadingState } from "@/components/site/common";
 import { MediaImage, MediaVideo } from "@/components/site/media";
 import { Button } from "@/components/ui/button";
-import { formatDate, formatMoney, formatNumber, projectTypeLabel } from "@/lib/constants";
+import { formatDate, formatPortfolioMoney, formatNumber, projectTypeLabel } from "@/lib/constants";
 
 export const Route = createFileRoute("/portfolio/$slug")({
   head: () => ({
@@ -15,6 +15,8 @@ export const Route = createFileRoute("/portfolio/$slug")({
       { name: "description", content: "توثيق مشروع مكتمل من مشاريع فارمد الهندسية بالصور قبل وبعد." },
       { property: "og:title", content: "مشروع مكتمل — فارمد الهندسية" },
       { property: "og:description", content: "شاهد أثر المشروع قبل وبعد التنفيذ." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: PortfolioDetail,
@@ -82,7 +84,7 @@ function PortfolioDetail() {
             <div className="rounded-lg border bg-card p-6 shadow-card">
               <dl className="space-y-3 text-sm">
                 <div className="flex justify-between"><dt className="text-muted-foreground">المستفيدون</dt><dd className="font-semibold">{formatNumber(i.beneficiaries)}</dd></div>
-                <div className="flex justify-between"><dt className="text-muted-foreground">التكلفة</dt><dd className="font-semibold">{formatMoney(i.cost, i.currency)}</dd></div>
+                <div className="flex flex-wrap justify-between gap-2"><dt className="text-muted-foreground">التكلفة</dt><dd className="font-semibold">{formatPortfolioMoney(i.cost)}</dd></div>
                 <div className="flex justify-between"><dt className="flex items-center gap-1.5 text-muted-foreground"><Users className="h-4 w-4" />النوع</dt><dd className="font-semibold">{projectTypeLabel(i.project_type)}</dd></div>
               </dl>
               <Button asChild className="mt-6 w-full"><Link to="/projects">ادعم مشروعاً مشابهاً</Link></Button>

@@ -59,6 +59,8 @@ export const SUDAN_STATES = [
 
 export const formatMoney = (v?: number | null, _currency = "SDG") =>
   v == null ? "—" : `${new Intl.NumberFormat("ar-SD").format(Number(v))} جنيه سوداني`;
+export const formatPortfolioMoney = (v?: number | null) =>
+  v == null ? "—" : new Intl.NumberFormat("ar-SD", { style: "currency", currency: "USD" }).format(Number(v));
 export const formatNumber = (v?: number | null) => (v == null ? "—" : new Intl.NumberFormat("ar-SD").format(v));
 export const formatDate = (v?: string | null) =>
   v ? new Intl.DateTimeFormat("ar-SD", { dateStyle: "medium" }).format(new Date(v)) : "—";
