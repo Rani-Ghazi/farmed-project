@@ -138,13 +138,16 @@ export type Database = {
           created_at: string
           currency: string
           description: string | null
+          description_en: string | null
           id: string
           is_published: boolean
           location: string | null
+          location_en: string | null
           project_id: string | null
           project_type: Database["public"]["Enums"]["project_type"]
           slug: string
           title: string
+          title_en: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -156,13 +159,16 @@ export type Database = {
           created_at?: string
           currency?: string
           description?: string | null
+          description_en?: string | null
           id?: string
           is_published?: boolean
           location?: string | null
+          location_en?: string | null
           project_id?: string | null
           project_type: Database["public"]["Enums"]["project_type"]
           slug: string
           title: string
+          title_en?: string | null
           updated_at?: string
         }
         Update: {
@@ -173,13 +179,16 @@ export type Database = {
           created_at?: string
           currency?: string
           description?: string | null
+          description_en?: string | null
           id?: string
           is_published?: boolean
           location?: string | null
+          location_en?: string | null
           project_id?: string | null
           project_type?: Database["public"]["Enums"]["project_type"]
           slug?: string
           title?: string
+          title_en?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -351,6 +360,7 @@ export type Database = {
           created_at: string
           currency: string
           description: string | null
+          description_en: string | null
           estimated_cost: number | null
           funding_percentage: number | null
           id: string
@@ -359,6 +369,7 @@ export type Database = {
           is_published: boolean
           locality: string | null
           need_reason: string | null
+          need_reason_en: string | null
           project_date: string | null
           project_type: Database["public"]["Enums"]["project_type"]
           received_amount: number
@@ -366,11 +377,13 @@ export type Database = {
           request_id: string | null
           service_id: string | null
           short_description: string | null
+          short_description_en: string | null
           slug: string
           state: string | null
           status: Database["public"]["Enums"]["request_status"]
           target_amount: number | null
           title: string
+          title_en: string | null
           updated_at: string
           village: string | null
         }
@@ -382,6 +395,7 @@ export type Database = {
           created_at?: string
           currency?: string
           description?: string | null
+          description_en?: string | null
           estimated_cost?: number | null
           funding_percentage?: never
           id?: string
@@ -390,6 +404,7 @@ export type Database = {
           is_published?: boolean
           locality?: string | null
           need_reason?: string | null
+          need_reason_en?: string | null
           project_date?: string | null
           project_type: Database["public"]["Enums"]["project_type"]
           received_amount?: number
@@ -397,11 +412,13 @@ export type Database = {
           request_id?: string | null
           service_id?: string | null
           short_description?: string | null
+          short_description_en?: string | null
           slug: string
           state?: string | null
           status?: Database["public"]["Enums"]["request_status"]
           target_amount?: number | null
           title: string
+          title_en?: string | null
           updated_at?: string
           village?: string | null
         }
@@ -412,6 +429,7 @@ export type Database = {
           created_at?: string
           currency?: string
           description?: string | null
+          description_en?: string | null
           estimated_cost?: number | null
           funding_percentage?: never
           id?: string
@@ -420,6 +438,7 @@ export type Database = {
           is_published?: boolean
           locality?: string | null
           need_reason?: string | null
+          need_reason_en?: string | null
           project_date?: string | null
           project_type?: Database["public"]["Enums"]["project_type"]
           received_amount?: number
@@ -427,11 +446,13 @@ export type Database = {
           request_id?: string | null
           service_id?: string | null
           short_description?: string | null
+          short_description_en?: string | null
           slug?: string
           state?: string | null
           status?: Database["public"]["Enums"]["request_status"]
           target_amount?: number | null
           title?: string
+          title_en?: string | null
           updated_at?: string
           village?: string | null
         }
@@ -456,12 +477,15 @@ export type Database = {
         Row: {
           created_at: string
           description: string | null
+          description_en: string | null
           id: string
           image_url: string | null
           is_published: boolean
           name: string
+          name_en: string | null
           project_type: Database["public"]["Enums"]["project_type"] | null
           short_description: string | null
+          short_description_en: string | null
           slug: string
           sort_order: number
           updated_at: string
@@ -470,12 +494,15 @@ export type Database = {
         Insert: {
           created_at?: string
           description?: string | null
+          description_en?: string | null
           id?: string
           image_url?: string | null
           is_published?: boolean
           name: string
+          name_en?: string | null
           project_type?: Database["public"]["Enums"]["project_type"] | null
           short_description?: string | null
+          short_description_en?: string | null
           slug: string
           sort_order?: number
           updated_at?: string
@@ -483,12 +510,15 @@ export type Database = {
         Update: {
           created_at?: string
           description?: string | null
+          description_en?: string | null
           id?: string
           image_url?: string | null
           is_published?: boolean
           name?: string
+          name_en?: string | null
           project_type?: Database["public"]["Enums"]["project_type"] | null
           short_description?: string | null
+          short_description_en?: string | null
           slug?: string
           sort_order?: number
           updated_at?: string
@@ -498,6 +528,7 @@ export type Database = {
       site_settings: {
         Row: {
           address: string | null
+          address_en: string | null
           email: string | null
           facebook: string | null
           id: number
@@ -512,6 +543,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           address?: string | null
+          address_en?: string | null
           email?: string | null
           facebook?: string | null
           id?: number
@@ -525,6 +557,7 @@ export type Database = {
         }
         Update: {
           address?: string | null
+          address_en?: string | null
           email?: string | null
           facebook?: string | null
           id?: number
