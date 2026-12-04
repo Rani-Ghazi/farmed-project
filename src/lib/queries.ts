@@ -21,7 +21,7 @@ export const servicesQuery = queryOptions({
 });
 
 export const PROJECT_CARD_FIELDS =
-  "id,slug,title,project_type,state,locality,village,short_description,estimated_cost,currency,beneficiaries,status,cover_image,is_featured,project_date,target_amount,received_amount,accepts_support";
+  "id,slug,title,title_en,short_description_en,project_type,state,locality,village,short_description,estimated_cost,currency,beneficiaries,status,cover_image,is_featured,project_date,target_amount,received_amount,accepts_support";
 
 export const publicProjectsQuery = queryOptions({
   queryKey: ["projects", "public"],
@@ -42,7 +42,7 @@ export const portfolioQuery = queryOptions({
   queryFn: async () => {
     const { data, error } = await supabase
       .from("portfolio_items")
-      .select("id,slug,title,project_type,location,completion_date,beneficiaries,cover_image,description")
+      .select("id,slug,title,title_en,short_description_en,project_type,location,completion_date,beneficiaries,cover_image,description,title_en,location_en,description_en")
       .eq("is_published", true)
       .order("completion_date", { ascending: false, nullsFirst: false });
     if (error) throw error;
@@ -51,7 +51,7 @@ export const portfolioQuery = queryOptions({
 });
 
 export type ProjectCardData = {
-  id: string; slug: string; title: string; project_type: string; state: string | null; locality: string | null;
+  id: string; slug: string; title: string; title_en?: string | null; short_description_en?: string | null; project_type: string; state: string | null; locality: string | null;
   village: string | null; short_description: string | null; estimated_cost: number | null; currency: string;
   beneficiaries: number | null; status: string; cover_image: string | null; is_featured: boolean; project_date: string | null;
   target_amount: number | null; received_amount: number; accepts_support: boolean;

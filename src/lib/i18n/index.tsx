@@ -1,3 +1,4 @@
+import { translate } from "./translate";
 import { createContext, useContext } from "react";
 import { ar, type Dict } from "./ar";
 import { en } from "./en";
@@ -10,7 +11,7 @@ export const dicts: Record<Lang, Dict> = { ar, en };
 export const LangContext = createContext<Lang>("ar");
 export const useLang = () => useContext(LangContext);
 export const useT = () => dicts[useLang()];
-export const dirOf = (l: Lang) => (l === "ar" ? "rtl" : "ltr");
+export const dirOf = (l: Lang): "rtl" | "ltr" => (l === "ar" ? "rtl" : "ltr");
 export const localeOf = (l: Lang) => (l === "ar" ? "ar-SD" : "en-US");
 
 /** Display label for a stored value (enum or Arabic stored text); falls back to the raw value. */
@@ -37,3 +38,8 @@ export const missingEn = (row: object, fields: string[]) =>
     const r = row as Record<string, unknown>;
     return !!(r[f] as string | null)?.toString().trim() && !(r[`${f}_en`] as string | null)?.toString().trim();
   });
+
+export function useI18n() {
+  const lang = useLang();
+  return { lang, dir: dirOf(lang), tr: <T,>(value: T): T => translate(lang, value) };
+}

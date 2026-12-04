@@ -1,3 +1,4 @@
+import { localeOf, type Lang } from "@/lib/i18n";
 import type { Database } from "@/integrations/supabase/types";
 
 export type ProjectType = Database["public"]["Enums"]["project_type"];
@@ -57,13 +58,13 @@ export const SUDAN_STATES = [
   "جنوب دارفور", "شرق دارفور", "غرب دارفور", "وسط دارفور",
 ];
 
-export const formatMoney = (v?: number | null, _currency = "SDG") =>
-  v == null ? "—" : `${new Intl.NumberFormat("ar-SD").format(Number(v))} جنيه سوداني`;
-export const formatPortfolioMoney = (v?: number | null) =>
-  v == null ? "—" : new Intl.NumberFormat("ar-SD", { style: "currency", currency: "USD" }).format(Number(v));
-export const formatNumber = (v?: number | null) => (v == null ? "—" : new Intl.NumberFormat("ar-SD").format(v));
-export const formatDate = (v?: string | null) =>
-  v ? new Intl.DateTimeFormat("ar-SD", { dateStyle: "medium" }).format(new Date(v)) : "—";
+export const formatMoney = (v?: number | null, _currency = "SDG", lang: Lang = "ar") =>
+  v == null ? "—" : `${new Intl.NumberFormat(localeOf(lang)).format(Number(v))} ${lang === "ar" ? "جنيه سوداني" : "SDG"}`;
+export const formatPortfolioMoney = (v?: number | null, lang: Lang = "ar") =>
+  v == null ? "—" : new Intl.NumberFormat(localeOf(lang), { style: "currency", currency: "USD" }).format(Number(v));
+export const formatNumber = (v?: number | null, lang: Lang = "ar") => (v == null ? "—" : new Intl.NumberFormat(localeOf(lang)).format(v));
+export const formatDate = (v?: string | null, lang: Lang = "ar") =>
+  v ? new Intl.DateTimeFormat(localeOf(lang), { dateStyle: "medium" }).format(new Date(v)) : "—";
 
 export function slugify(input: string) {
   const base = input

@@ -1,3 +1,4 @@
+import { dicts, type Lang } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -8,9 +9,9 @@ export const MAX_IMAGE_MB = 10;
 export const MAX_VIDEO_MB = 50;
 export const MAX_DOC_MB = 10;
 
-export function validateFile(file: File, types: string[], maxMb: number): string | null {
-  if (!types.includes(file.type)) return `نوع الملف "${file.name}" غير مسموح.`;
-  if (file.size > maxMb * 1024 * 1024) return `حجم الملف "${file.name}" يتجاوز ${maxMb} ميغابايت.`;
+export function validateFile(file: File, types: string[], maxMb: number, lang: Lang = "ar"): string | null {
+  if (!types.includes(file.type)) return dicts[lang].files.badType(file.name);
+  if (file.size > maxMb * 1024 * 1024) return dicts[lang].files.tooBig(file.name, maxMb);
   return null;
 }
 

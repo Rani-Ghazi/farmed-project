@@ -8,3 +8,9 @@
 - [x] Storage optimization: client-side WebP compression (max 1920px, q0.82), lazy loading, delete files with project
 - [x] Full audit + E2E tests (login, CRUD, request flow, public pages, mobile) — all pass
 - [x] Final report to user
+
+## Bilingual platform
+- [ ] Connect language switching, persistence, language URLs and directions.
+- [ ] Translate public pages, forms, dynamic questions and all admin screens.
+- [ ] Add bilingual content editing and untranslated-content indicators.
+- [ ] Verify language switching, retained form input, saved content and mobile layouts.

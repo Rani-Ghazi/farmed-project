@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -12,24 +13,30 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 
+import { LangContext, dirOf, useI18n } from "@/lib/i18n";
+import { isLang, isPublicPath } from "@/lib/i18n/url";
+import { localizeHead } from "@/lib/i18n/head";
+import { Button } from "@/components/ui/button";
+
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
+  const { tr } = useI18n();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">الصفحة غير موجودة</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{tr("الصفحة غير موجودة")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          الصفحة التي تبحث عنها غير موجودة أو تم نقلها.
+          {tr("الصفحة التي تبحث عنها غير موجودة أو تم نقلها.")}
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            العودة للرئيسية
+            {tr("العودة للرئيسية")}
           </Link>
         </div>
       </div>
@@ -38,6 +45,7 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  const { tr } = useI18n();
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -48,26 +56,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          تعذّر تحميل الصفحة
+          {tr("تعذّر تحميل الصفحة")}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          حدث خطأ ما. حاول التحديث أو العودة للرئيسية.
+          حدث خطأ ما. حاول التحديث أو {tr("العودة للرئيسية")}.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+          <Button
             onClick={() => {
               router.invalidate();
               reset();
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            حاول مجدداً
-          </button>
+            {tr("حاول مجدداً")}
+          </Button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            العودة للرئيسية
+            {tr("العودة للرئيسية")}
           </a>
         </div>
       </div>
@@ -76,7 +84,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  validateSearch: (search: Record<string, unknown>): { lang?: "ar" | "en"; adminLang?: "ar" | "en" } => ({
+    ...(isLang(search["lang"]) ? { lang: search["lang"] } : {}),
+    ...(isLang(search["adminLang"]) ? { adminLang: search["adminLang"] } : {}),
+  }),
+  head: ({ match }) => localizeHead({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -92,11 +104,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
-  }),
+  }, match.search.lang ?? match.search.adminLang ?? "ar"),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -104,8 +116,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const location = useRouterState({ select: (s) => s.location });
+  const router = useRouter();
+  const admin = !isPublicPath(location.pathname);
+  const search = Route.useSearch();
+  const lang = (admin ? search.adminLang : search.lang) ?? "ar";
+  useEffect(() => {
+    if (admin && !search.adminLang) {
+      const saved = document.cookie.match(/(?:^|;\s*)adminLang=(ar|en)/)?.[1];
+      if (isLang(saved)) void router.navigate({ to: ".", search: (prev) => ({ ...prev, adminLang: saved }), replace: true, resetScroll: false });
+    }
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dirOf(lang);
+  }, [admin, search.adminLang, lang, router]);
   return (
-    <html lang="ar" dir="rtl">
+    <LangContext.Provider value={lang}>
+    <html lang={lang} dir={dirOf(lang)}>
       <head>
         <HeadContent />
       </head>
@@ -114,10 +140,12 @@ function RootShell({ children }: { children: ReactNode }) {
         <Scripts />
       </body>
     </html>
+    </LangContext.Provider>
   );
 }
 
 function RootComponent() {
+  const { dir } = useI18n();
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
@@ -133,7 +161,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <Toaster position="top-center" dir="rtl" richColors />
+      <Toaster position="top-center" dir={dir} richColors />
     </QueryClientProvider>
   );
 }
