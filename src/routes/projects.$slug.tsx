@@ -89,7 +89,7 @@ function ProjectDetail() {
           <aside className="min-w-0 lg:sticky lg:top-20 lg:self-start">
             <div className="rounded-lg border bg-card p-6 shadow-card">
               <p className="text-sm text-muted-foreground">{tr("التكلفة التقديرية")}</p>
-              <p className="mt-1 font-display text-3xl font-bold text-primary">{tr(formatMoney(p.estimated_cost, p.currency))}</p>
+              <p className="mt-1 font-display text-3xl font-bold text-primary">{tr(formatMoney(p.estimated_cost, p.currency, lang))}</p>
               {p.target_amount ? <div className="mt-5"><FundingProgress target={p.target_amount} received={p.received_amount}/></div> : null}
               <dl className="mt-6 space-y-3 border-t pt-5 text-sm">
                 <Row icon={Users} k={tr("عدد المستفيدين")} v={formatNumber(p.beneficiaries, lang)}/>

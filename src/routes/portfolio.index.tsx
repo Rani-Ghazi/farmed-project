@@ -29,11 +29,11 @@ function Portfolio() {
             {tr(data.map((i) => (<Link key={i.id} to="/portfolio/$slug" params={{ slug: i.slug }} className="group overflow-hidden rounded-lg border bg-card shadow-card transition-transform hover:-translate-y-1">
                 {i.cover_image ? <MediaImage path={i.cover_image} alt={tr((pick(i, "title", lang) ?? ""))} className="aspect-[4/3] w-full"/> : (<div className="flex aspect-[4/3] items-center justify-center bg-muted blueprint"><Camera className="h-8 w-8 text-muted-foreground/50"/></div>)}
                 <div className="p-5">
-                  <p className="text-xs font-semibold text-primary">{tr(projectTypeLabel(i.project_type))} · {tr(formatDate(i.completion_date))}</p>
+                  <p className="text-xs font-semibold text-primary">{tr(projectTypeLabel(i.project_type))} · {tr(formatDate(i.completion_date, lang))}</p>
                   <h2 className="mt-1.5 text-lg font-bold group-hover:text-primary">{tr((pick(i, "title", lang) ?? ""))}</h2>
                   <div className="mt-2 flex items-center justify-between text-sm text-muted-foreground">
                     <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4"/>{(pick(i, "location", lang) ?? "") || "—"}</span>
-                    <span className="flex items-center gap-1.5"><Users className="h-4 w-4"/>{tr(formatNumber(i.beneficiaries))}</span>
+                    <span className="flex items-center gap-1.5"><Users className="h-4 w-4"/>{tr(formatNumber(i.beneficiaries, lang))}</span>
                   </div>
                 </div>
               </Link>)))}

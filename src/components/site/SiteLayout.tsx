@@ -103,7 +103,7 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-ink-foreground/10 py-5 text-center text-xs text-ink-foreground/50">
-        © {tr(new Date().getFullYear())}{tr("Farmed Engineering — جميع الحقوق محفوظة")}</div>
+        © {tr(new Date().getFullYear())} {tr("Farmed Engineering — جميع الحقوق محفوظة")}</div>
     </footer>);
 }
 export function SiteLayout({ children }: {

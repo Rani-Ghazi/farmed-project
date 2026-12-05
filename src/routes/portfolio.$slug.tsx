@@ -55,7 +55,7 @@ function PortfolioDetail() {
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
           <span>{tr(projectTypeLabel(i.project_type))}</span>
           {(pick(i, "location", lang) ?? "") && <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4"/>{tr((pick(i, "location", lang) ?? ""))}</span>}
-          <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4"/>{tr(formatDate(i.completion_date))}</span>
+          <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4"/>{tr(formatDate(i.completion_date, lang))}</span>
         </div>
         {i.cover_image && <MediaImage path={i.cover_image} alt={tr((pick(i, "title", lang) ?? ""))} className="mt-8 aspect-video w-full rounded-lg"/>}
         <div className="mt-10 grid gap-10 lg:grid-cols-3">
@@ -76,8 +76,8 @@ function PortfolioDetail() {
           <aside className="min-w-0 lg:self-start">
             <div className="rounded-lg border bg-card p-6 shadow-card">
               <dl className="space-y-3 text-sm">
-                <div className="flex justify-between"><dt className="text-muted-foreground">{tr("المستفيدون")}</dt><dd className="font-semibold">{tr(formatNumber(i.beneficiaries))}</dd></div>
-                <div className="flex flex-wrap justify-between gap-2"><dt className="text-muted-foreground">{tr("التكلفة")}</dt><dd className="font-semibold">{tr(formatPortfolioMoney(i.cost))}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">{tr("المستفيدون")}</dt><dd className="font-semibold">{tr(formatNumber(i.beneficiaries, lang))}</dd></div>
+                <div className="flex flex-wrap justify-between gap-2"><dt className="text-muted-foreground">{tr("التكلفة")}</dt><dd className="font-semibold">{tr(formatPortfolioMoney(i.cost, lang))}</dd></div>
                 <div className="flex justify-between"><dt className="flex items-center gap-1.5 text-muted-foreground"><Users className="h-4 w-4"/>{tr("النوع")}</dt><dd className="font-semibold">{tr(projectTypeLabel(i.project_type))}</dd></div>
               </dl>
               <Button asChild className="mt-6 w-full"><Link to="/projects">{tr("ادعم مشروعاً مشابهاً")}</Link></Button>

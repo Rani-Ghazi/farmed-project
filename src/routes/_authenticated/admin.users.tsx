@@ -1,3 +1,4 @@
+import { adminHead } from "@/lib/i18n/head";
 import { useI18n } from "@/lib/i18n";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -11,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { formatDate } from "@/lib/constants";
-export const Route = createFileRoute("/_authenticated/admin/users")({ component: Users });
+export const Route = createFileRoute("/_authenticated/admin/users")({ head: ({ match }) => adminHead("المستخدمون", match.search.adminLang ?? "ar"), component: Users });
 function Users() {
     const { tr, lang, dir } = useI18n();
     const qc = useQueryClient();
@@ -75,7 +76,7 @@ function Users() {
                     <ShieldCheck className="h-5 w-5 text-primary"/>
                     <div>
                       <p className="font-semibold" dir="ltr">{tr(a.email)}</p>
-                      <p className="text-xs text-muted-foreground">{tr("منذ")}{tr(formatDate(a.created_at))}</p>
+                      <p className="text-xs text-muted-foreground">{tr("منذ")}{tr(formatDate(a.created_at, lang))}</p>
                     </div>
                   </div>
                   <AlertDialog>

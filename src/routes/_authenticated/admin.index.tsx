@@ -1,3 +1,4 @@
+import { adminHead } from "@/lib/i18n/head";
 import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -5,7 +6,7 @@ import { CheckCircle2, ClipboardList, FolderKanban, HandHeart, Images, Loader2, 
 import { supabase } from "@/integrations/supabase/client";
 import { requestStatusLabel } from "@/lib/constants";
 import { StatusBadge } from "@/components/site/common";
-export const Route = createFileRoute("/_authenticated/admin/")({ component: Overview });
+export const Route = createFileRoute("/_authenticated/admin/")({ head: ({ match }) => adminHead("لوحة التحكم", match.search.adminLang ?? "ar"), component: Overview });
 async function count(table: "project_requests" | "projects" | "donor_requests" | "portfolio_items", filter?: [
     string,
     string

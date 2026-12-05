@@ -529,6 +529,7 @@ export type Database = {
         Row: {
           address: string | null
           address_en: string | null
+          content_translations: NonNullable<Json>
           email: string | null
           facebook: string | null
           id: number
@@ -544,6 +545,7 @@ export type Database = {
         Insert: {
           address?: string | null
           address_en?: string | null
+          content_translations?: NonNullable<Json>
           email?: string | null
           facebook?: string | null
           id?: number
@@ -558,6 +560,7 @@ export type Database = {
         Update: {
           address?: string | null
           address_en?: string | null
+          content_translations?: NonNullable<Json>
           email?: string | null
           facebook?: string | null
           id?: number

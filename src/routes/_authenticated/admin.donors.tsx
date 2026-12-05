@@ -1,3 +1,4 @@
+import { adminHead } from "@/lib/i18n/head";
 import { useI18n } from "@/lib/i18n";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -16,7 +17,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { CONTACT_METHODS, DONOR_STATUSES, donorStatusLabel, formatDate, formatMoney } from "@/lib/constants";
 import type { Database } from "@/integrations/supabase/types";
 import type { DonorStatus } from "@/lib/constants";
-export const Route = createFileRoute("/_authenticated/admin/donors")({ component: Donors });
+export const Route = createFileRoute("/_authenticated/admin/donors")({ head: ({ match }) => adminHead("طلبات المتبرعين", match.search.adminLang ?? "ar"), component: Donors });
 type Donor = Database["public"]["Tables"]["donor_requests"]["Row"] & {
     projects: {
         title: string;
@@ -101,11 +102,11 @@ function Donors() {
                     <p className="font-bold">{tr(r.full_name)}</p>
                     <p className="mt-0.5 text-sm text-muted-foreground">
                       {r.projects?.title ?? tr("دعم عام")} · <span dir="ltr">{tr(r.phone)}</span>
-                      {r.intended_amount != null && <> · {tr(formatMoney(r.intended_amount))}</>}
+                      {r.intended_amount != null && <> · {tr(formatMoney(r.intended_amount, "SDG", lang))}</>}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs text-muted-foreground">{tr(formatDate(r.created_at))}</span>
+                    <span className="text-xs text-muted-foreground">{tr(formatDate(r.created_at, lang))}</span>
                     <StatusBadge status={r.status} label={tr(donorStatusLabel(r.status))}/>
                   </div>
                 </button>)))}

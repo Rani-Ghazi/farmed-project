@@ -41,7 +41,7 @@ function ServiceDetail() {
     });
     return (<SiteLayout>
       {q.isLoading ? <LoadingState /> : q.isError ? <div className="container mx-auto max-w-6xl p-8"><ErrorState /></div> : !q.data ? (<div className="container mx-auto max-w-6xl p-8"><EmptyState title={tr("الخدمة غير موجودة")}><Button asChild><Link to="/services">{tr("كل الخدمات")}</Link></Button></EmptyState></div>) : (<>
-          <PageHeader eyebrow={tr("خدماتنا")} title={tr((pick(q.data.service, "name", lang) ?? ""))} description={tr((pick(q.data.service, "short_description", lang) ?? "") ?? undefined)}/>
+          <PageHeader eyebrow={tr("خدماتنا")} title={tr((pick(q.data.service, "name", lang) ?? ""))} description={tr(pick(q.data.service, "short_description", lang) ?? undefined)}/>
           <section className="container mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-5">
             <div className="md:col-span-3">
               <p className="whitespace-pre-line text-lg leading-9 text-muted-foreground">{tr((pick(q.data.service, "description", lang) ?? ""))}</p>

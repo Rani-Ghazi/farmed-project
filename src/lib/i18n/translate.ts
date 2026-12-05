@@ -3,7 +3,7 @@ import { en } from "./en";
 import { extraEnglish } from "./extra";
 import type { Lang } from "./url";
 
-const english: Record<string, string> = { ...extraEnglish };
+const english: Record<string, string> = { ...extraEnglish, ...en.labels.orgType, ...en.labels.state };
 function pair(a: unknown, b: unknown) {
   if (typeof a === "string" && typeof b === "string") english[a] = b;
   else if (a && b && typeof a === "object" && typeof b === "object") {

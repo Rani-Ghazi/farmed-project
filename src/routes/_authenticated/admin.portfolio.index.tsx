@@ -1,3 +1,4 @@
+import { adminHead } from "@/lib/i18n/head";
 import { missingEn, useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -7,7 +8,7 @@ import { EmptyState, ErrorState } from "@/components/site/common";
 import { MediaImage } from "@/components/site/media";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatNumber, projectTypeLabel } from "@/lib/constants";
-export const Route = createFileRoute("/_authenticated/admin/portfolio/")({ component: PortfolioAdmin });
+export const Route = createFileRoute("/_authenticated/admin/portfolio/")({ head: ({ match }) => adminHead("معرض الأعمال", match.search.adminLang ?? "ar"), component: PortfolioAdmin });
 function PortfolioAdmin() {
     const { tr, lang, dir } = useI18n();
     const q = useQuery({
@@ -36,8 +37,8 @@ function PortfolioAdmin() {
                       <span className="text-xs font-semibold text-primary">{tr(projectTypeLabel(i.project_type))}</span>
                       {!i.is_published && <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">{tr("مخفي")}</span>}
                     </div>
-                    <h3 className="mt-2 font-bold">{tr(i.title)}</h3>{missingEn(i, ["title", "description"]) && <p className="mt-1 text-xs text-warning">{tr("الترجمة الإنجليزية غير مكتملة")}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">{i.location || "—"} · {tr(formatDate(i.completion_date))} · {tr(formatNumber(i.beneficiaries))}{tr("مستفيد")}</p>
+                    <h3 className="mt-2 font-bold">{tr(i.title)}</h3>{missingEn(i, ["title", "description"]) && <p className="mt-1 text-xs text-warning">{tr("الترجمة الإنجليزية غير مكتملة")}</p>}
+                    <p className="mt-1 text-sm text-muted-foreground">{i.location || "—"} · {tr(formatDate(i.completion_date, lang))} · {tr(formatNumber(i.beneficiaries, lang))}{tr("مستفيد")}</p>
                   </div>
                 </Link>)))}
             </div>)}

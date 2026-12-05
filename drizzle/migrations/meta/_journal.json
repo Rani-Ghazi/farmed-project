@@ -29,6 +29,13 @@
       "when": 1796219219704,
       "tag": "0003_add_english_content_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796447515146,
+      "tag": "0004_add_bilingual_page_content",
+      "breakpoints": true
     }
   ]
 }

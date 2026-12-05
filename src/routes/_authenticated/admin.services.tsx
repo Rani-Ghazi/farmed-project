@@ -1,3 +1,4 @@
+import { adminHead } from "@/lib/i18n/head";
 import { missingEn, useI18n } from "@/lib/i18n";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -18,7 +19,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { IMAGE_TYPES, MAX_IMAGE_MB, removeFile, uploadFile } from "@/lib/media";
 import { PROJECT_TYPES, slugify } from "@/lib/constants";
 import type { Database } from "@/integrations/supabase/types";
-export const Route = createFileRoute("/_authenticated/admin/services")({ component: ServicesAdmin });
+export const Route = createFileRoute("/_authenticated/admin/services")({ head: ({ match }) => adminHead("الخدمات", match.search.adminLang ?? "ar"), component: ServicesAdmin });
 type Service = Database["public"]["Tables"]["services"]["Row"];
 const emptyForm = { name_en: "", short_description_en: "", description_en: "", name: "", project_type: "other", short_description: "", description: "", sort_order: "0", is_published: true };
 function ServicesAdmin() {
@@ -53,10 +54,11 @@ function ServicesAdmin() {
       </div>
       {q.isLoading ? <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-primary"/></div> : (<div className="mt-6 grid gap-4 sm:grid-cols-2">
           {tr((q.data ?? []).map((s) => (<div key={s.id} className="flex gap-4 rounded-lg border bg-card p-4 shadow-card">
-              <MediaImage path={s.image_url} alt={tr(s.name)}{missingEn(s, ["name", "short_description", "description"]) && <span className="block text-xs text-warning">{tr("الترجمة الإنجليزية غير مكتملة")}</span>} className="h-24 w-24 shrink-0 rounded-md"/>
+              <MediaImage path={s.image_url} alt={tr(s.name)} className="h-24 w-24 shrink-0 rounded-md"/>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold">{tr(s.name)}</h3>
+                  {missingEn(s, ["name", "short_description", "description"]) && <span className="block text-xs text-warning">{tr("الترجمة الإنجليزية غير مكتملة")}</span>}
                   {!s.is_published && <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">{tr("مخفية")}</span>}
                 </div>
                 <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{tr(s.short_description)}</p>

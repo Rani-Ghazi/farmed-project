@@ -9,3 +9,11 @@ export function localizeHead<T extends { meta?: Meta[] }>(head: T, lang: Lang): 
   if (!meta.some((m) => m.name === "twitter:card")) meta.push({ name: "twitter:card", content: "summary_large_image" });
   return { ...head, meta };
 }
+
+export function adminHead(title: string, lang: Lang) {
+  const localized = translate(lang, title);
+  const brand = lang === "en" ? "Farmed Engineering" : "فارمد الهندسية";
+  const fullTitle = `${localized} — ${brand}`;
+  const description = lang === "en" ? `${localized}: manage Farmed Engineering's platform.` : `${title}: إدارة منصة فارمد الهندسية.`;
+  return { meta: [ { title: fullTitle }, { name: "description", content: description }, { property: "og:title", content: fullTitle }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" } ] };
+}

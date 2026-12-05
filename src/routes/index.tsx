@@ -130,7 +130,7 @@ function Home() {
               {tr((portfolio.data ?? []).slice(0, 3).map((i) => (<Link key={i.id} to="/portfolio/$slug" params={{ slug: i.slug }} className="group overflow-hidden rounded-2xl border bg-card shadow-card lift">
                   {i.cover_image ? <MediaImage path={i.cover_image} alt={tr((pick(i, "title", lang) ?? ""))} className="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-105"/> : <div className="flex aspect-[4/3] items-center justify-center bg-muted blueprint"><Camera className="h-8 w-8 text-muted-foreground/50"/></div>}
                   <div className="p-5">
-                    <p className="text-xs font-semibold text-primary">{tr(projectTypeLabel(i.project_type))} · {tr(formatDate(i.completion_date))}</p>
+                    <p className="text-xs font-semibold text-primary">{tr(projectTypeLabel(i.project_type))} · {tr(formatDate(i.completion_date, lang))}</p>
                     <h3 className="mt-1 font-bold group-hover:text-primary">{tr((pick(i, "title", lang) ?? ""))}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{tr((pick(i, "location", lang) ?? ""))}</p>
                   </div>

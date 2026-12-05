@@ -1,3 +1,4 @@
+import { adminHead } from "@/lib/i18n/head";
 import { useI18n } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -9,7 +10,7 @@ import { Field } from "@/components/site/SupportDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { settingsQuery } from "@/lib/queries";
-export const Route = createFileRoute("/_authenticated/admin/settings")({ component: Settings });
+export const Route = createFileRoute("/_authenticated/admin/settings")({ head: ({ match }) => adminHead("الإعدادات", match.search.adminLang ?? "ar"), component: Settings });
 const FIELDS: {
     key: string;
     label: string;

@@ -105,7 +105,7 @@ function RequestDetail() {
         navigate({ to: "/admin/requests" });
     }
     return (<div className="mx-auto w-full min-w-0 max-w-5xl">
-      <Button asChild variant="ghost" size="sm"><Link to="/admin/requests"><ArrowRight className="h-4 w-4"/>{tr("كل الطلبات")}</Link></Button>
+      <Button asChild variant="ghost" size="sm"><Link to="/admin/requests"><ArrowRight className="h-4 w-4 ltr:rotate-180"/>{tr("كل الطلبات")}</Link></Button>
       <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 sm:flex sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1">
           <h1 className="break-words text-xl font-bold sm:text-2xl">{tr(r.org_name)}</h1>
@@ -113,7 +113,7 @@ function RequestDetail() {
             <p className="break-words">{tr(r.contact_name)}</p>
             <p className="break-words"><bdi dir="ltr">{tr(r.phone)}</bdi></p>
             {r.email && <p className="break-words"><bdi dir="ltr">{tr(r.email)}</bdi></p>}
-            <p>{tr(formatDate(r.created_at))}</p>
+            <p>{tr(formatDate(r.created_at, lang))}</p>
           </div>
         </div>
         <div className="shrink-0"><StatusBadge status={r.status} label={tr(requestStatusLabel(r.status))}/></div>

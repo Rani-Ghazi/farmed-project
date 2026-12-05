@@ -42,7 +42,7 @@ export const portfolioQuery = queryOptions({
   queryFn: async () => {
     const { data, error } = await supabase
       .from("portfolio_items")
-      .select("id,slug,title,title_en,short_description_en,project_type,location,completion_date,beneficiaries,cover_image,description,title_en,location_en,description_en")
+      .select("id,slug,title,title_en,project_type,location,completion_date,beneficiaries,cover_image,description,location_en,description_en")
       .eq("is_published", true)
       .order("completion_date", { ascending: false, nullsFirst: false });
     if (error) throw error;

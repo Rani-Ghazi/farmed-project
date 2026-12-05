@@ -34,7 +34,7 @@ function Services() {
                     <Icon className="h-6 w-6 text-primary"/>
                     <h2 className="mt-3 text-xl font-bold group-hover:text-primary">{tr((pick(s, "name", lang) ?? ""))}</h2>
                     <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{tr((pick(s, "short_description", lang) ?? ""))}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">{tr("التفاصيل")}<ArrowLeft className="h-4 w-4"/></span>
+                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">{tr("التفاصيل")}<ArrowLeft className="h-4 w-4 ltr:rotate-180"/></span>
                   </div>
                 </Link>);
             }))}

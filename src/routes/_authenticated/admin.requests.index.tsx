@@ -1,3 +1,4 @@
+import { adminHead } from "@/lib/i18n/head";
 import { useI18n } from "@/lib/i18n";
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
@@ -9,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate, projectTypeLabel, REQUEST_STATUSES, requestStatusLabel } from "@/lib/constants";
-export const Route = createFileRoute("/_authenticated/admin/requests/")({ component: Requests });
+export const Route = createFileRoute("/_authenticated/admin/requests/")({ head: ({ match }) => adminHead("طلبات المشاريع", match.search.adminLang ?? "ar"), component: Requests });
 function Requests() {
     const { tr, lang, dir } = useI18n();
     const [q, setQ] = useState("");
@@ -67,7 +68,7 @@ function Requests() {
                       <TableCell>{tr(projectTypeLabel(r.project_type))}</TableCell>
                       <TableCell className="text-sm text-muted-foreground">{tr(r.state)} — {tr(r.locality)}</TableCell>
                       <TableCell><StatusBadge status={r.status} label={tr(requestStatusLabel(r.status))}/></TableCell>
-                      <TableCell className="text-sm text-muted-foreground">{tr(formatDate(r.created_at))}</TableCell>
+                      <TableCell className="text-sm text-muted-foreground">{tr(formatDate(r.created_at, lang))}</TableCell>
                     </TableRow>)))}
                 </TableBody>
               </Table>

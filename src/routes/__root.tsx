@@ -5,6 +5,7 @@ import {
   createRootRouteWithContext,
   useRouter,
   useRouterState,
+  retainSearchParams,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -88,6 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ...(isLang(search["lang"]) ? { lang: search["lang"] } : {}),
     ...(isLang(search["adminLang"]) ? { adminLang: search["adminLang"] } : {}),
   }),
+  search: { middlewares: [retainSearchParams(["lang", "adminLang"])] },
   head: ({ match }) => localizeHead({
     meta: [
       { charSet: "utf-8" },

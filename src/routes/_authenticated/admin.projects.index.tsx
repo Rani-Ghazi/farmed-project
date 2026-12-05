@@ -1,3 +1,4 @@
+import { adminHead } from "@/lib/i18n/head";
 import { missingEn, useI18n } from "@/lib/i18n";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -9,7 +10,7 @@ import { MediaImage } from "@/components/site/media";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatMoney, formatNumber, projectTypeLabel, requestStatusLabel } from "@/lib/constants";
-export const Route = createFileRoute("/_authenticated/admin/projects/")({ component: Projects });
+export const Route = createFileRoute("/_authenticated/admin/projects/")({ head: ({ match }) => adminHead("المشاريع", match.search.adminLang ?? "ar"), component: Projects });
 function Projects() {
     const { tr, lang, dir } = useI18n();
     const [q, setQ] = useState("");
@@ -45,9 +46,9 @@ function Projects() {
                         <StatusBadge status={p.status} label={tr(requestStatusLabel(p.status))}/>
                       </div>
                     </div>
-                    <h3 className="mt-2 font-bold leading-snug">{tr(p.title)}</h3>{missingEn(p, ["title", "description"]) && <p className="mt-1 text-xs text-warning">{tr("الترجمة الإنجليزية غير مكتملة")}</p>
+                    <h3 className="mt-2 font-bold leading-snug">{tr(p.title)}</h3>{missingEn(p, ["title", "description"]) && <p className="mt-1 text-xs text-warning">{tr("الترجمة الإنجليزية غير مكتملة")}</p>}
                     <p className="mt-1 text-sm text-muted-foreground">{[p.village, p.locality, p.state].filter(Boolean).join(tr("، ")) || "—"}</p>
-                    <p className="mt-2 text-sm"><b>{tr(formatMoney(p.estimated_cost, p.currency))}</b> · {tr(formatNumber(p.beneficiaries))}{tr("مستفيد")}</p>
+                    <p className="mt-2 text-sm"><b>{tr(formatMoney(p.estimated_cost, p.currency, lang))}</b> · {tr(formatNumber(p.beneficiaries, lang))}{tr("مستفيد")}</p>
                   </div>
                 </Link>)))}
             </div>)}

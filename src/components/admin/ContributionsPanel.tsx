@@ -95,8 +95,8 @@ export function ContributionsPanel({ projectId }: {
       {list.isLoading ? <Loader2 className="h-5 w-5 animate-spin text-primary"/> : !list.data?.length ? (<p className="text-sm text-muted-foreground">{tr("لا توجد مساهمات بعد.")}</p>) : (<ul className="divide-y rounded-md border">
           {tr(list.data.map((c) => (<li key={c.id} className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 text-sm">
-                <p className="break-words font-semibold">{tr(c.donor_name)} — {tr(formatMoney(c.amount))}</p>
-                <p className="break-words text-xs text-muted-foreground" dir="auto">{tr(c.phone)}{c.email ? ` · ${c.email}` : ""} · {tr(formatDate(c.contributed_at))}</p>
+                <p className="break-words font-semibold">{tr(c.donor_name)} — {tr(formatMoney(c.amount, "SDG", lang))}</p>
+                <p className="break-words text-xs text-muted-foreground" dir="auto">{tr(c.phone)}{c.email ? ` · ${c.email}` : ""} · {tr(formatDate(c.contributed_at, lang))}</p>
                 {c.admin_notes && <p className="break-words text-xs text-muted-foreground">{tr(c.admin_notes)}</p>}
               </div>
               <div className="flex flex-wrap items-center gap-2">

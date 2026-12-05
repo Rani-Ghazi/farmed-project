@@ -1,3 +1,4 @@
+import { adminHead } from "@/lib/i18n/head";
 import { useI18n } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -16,7 +17,7 @@ import { Switch } from "@/components/ui/switch";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { IMAGE_TYPES, MAX_IMAGE_MB, MAX_VIDEO_MB, removeFile, uploadFile, VIDEO_TYPES } from "@/lib/media";
 import { PROJECT_TYPES, slugify } from "@/lib/constants";
-export const Route = createFileRoute("/_authenticated/admin/portfolio/$id")({ component: PortfolioEditor });
+export const Route = createFileRoute("/_authenticated/admin/portfolio/$id")({ head: ({ match }) => adminHead("تعديل المشروع المكتمل", match.search.adminLang ?? "ar"), component: PortfolioEditor });
 type Kind = "before" | "after" | "video";
 const KIND_LABEL: Record<Kind, string> = { before: "صور قبل التنفيذ", after: "صور بعد التنفيذ", video: "فيديوهات" };
 const empty = { title_en: "", location_en: "", description_en: "", title: "", project_type: "cooler", location: "", completion_date: "", description: "", beneficiaries: "", cost: "", is_published: true };
@@ -147,7 +148,7 @@ function PortfolioEditor() {
         return <p className="text-muted-foreground">{tr("العنصر غير موجود.")}</p>;
     return (<div className="mx-auto max-w-4xl">
       <div className="flex items-center justify-between gap-3">
-        <Button asChild variant="ghost" size="sm"><Link to="/admin/portfolio"><ArrowRight className="h-4 w-4"/>{tr("معرض الأعمال")}</Link></Button>
+        <Button asChild variant="ghost" size="sm"><Link to="/admin/portfolio"><ArrowRight className="h-4 w-4 ltr:rotate-180"/>{tr("معرض الأعمال")}</Link></Button>
         {!isNew && q.data?.is_published && (<Button asChild variant="outline" size="sm"><Link to="/portfolio/$slug" params={{ slug: q.data.slug }}><Eye className="h-4 w-4"/>{tr("عرض في الموقع")}</Link></Button>)}
       </div>
       <h1 className="mt-4 text-2xl font-bold">{isNew ? tr("مشروع مكتمل جديد") : tr("تعديل المشروع المكتمل")}</h1>
@@ -196,7 +197,7 @@ function PortfolioEditor() {
                       <Button type="button" variant="ghost" size="icon" aria-label={tr("حذف")} onClick={() => deleteMedia(kind, u)}><Trash2 className="h-4 w-4 text-destructive"/></Button>
                     </li>)))}
                 </ul>)}
-              <FileInput accept={(kind === "video" ? VIDEO_TYPES : IMAGE_TYPES).join(",")} files={newFiles[kind]} onChange={(f) => setNewFiles((m) => ({ ...m, [kind]: f }))} maxMb={kind === "video" ? MAX_VIDEO_MB : MAX_IMAGE_MB} label={tr(`أضف ${KIND_LABEL[kind]}`)}/>
+              <FileInput accept={(kind === "video" ? VIDEO_TYPES : IMAGE_TYPES).join(",")} files={newFiles[kind]} onChange={(f) => setNewFiles((m) => ({ ...m, [kind]: f }))} maxMb={kind === "video" ? MAX_VIDEO_MB : MAX_IMAGE_MB} label={`${tr("أضف")} ${tr(KIND_LABEL[kind])}`}/>
             </div>)))}
         </section>
 

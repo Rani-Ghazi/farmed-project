@@ -1,3 +1,4 @@
+import { adminHead } from "@/lib/i18n/head";
 import { useI18n } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -18,7 +19,7 @@ import { ContributionsPanel } from "@/components/admin/ContributionsPanel";
 import { IMAGE_TYPES, MAX_IMAGE_MB, MAX_VIDEO_MB, removeFile, uploadFile, VIDEO_TYPES } from "@/lib/media";
 import { PROJECT_STATUSES, PROJECT_TYPES, slugify, SUDAN_STATES } from "@/lib/constants";
 import type { RequestStatus } from "@/lib/constants";
-export const Route = createFileRoute("/_authenticated/admin/projects/$id")({ component: ProjectEditor });
+export const Route = createFileRoute("/_authenticated/admin/projects/$id")({ head: ({ match }) => adminHead("تعديل المشروع", match.search.adminLang ?? "ar"), component: ProjectEditor });
 const empty = { title_en: "", short_description_en: "", description_en: "", need_reason_en: "",
     title: "", project_type: "cooler", state: "", locality: "", village: "", short_description: "", description: "",
     need_reason: "", estimated_cost: "", beneficiaries: "", status: "published" as RequestStatus, is_published: false,
@@ -158,7 +159,7 @@ function ProjectEditor() {
         return <p className="text-muted-foreground">{tr("المشروع غير موجود.")}</p>;
     return (<div className="mx-auto max-w-4xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Button asChild variant="ghost" size="sm"><Link to="/admin/projects"><ArrowRight className="h-4 w-4"/>{tr("كل المشاريع")}</Link></Button>
+        <Button asChild variant="ghost" size="sm"><Link to="/admin/projects"><ArrowRight className="h-4 w-4 ltr:rotate-180"/>{tr("كل المشاريع")}</Link></Button>
         {!isNew && q.data?.is_published && (<Button asChild variant="outline" size="sm"><Link to="/projects/$slug" params={{ slug: q.data.slug }}><Eye className="h-4 w-4"/>{tr("عرض في الموقع")}</Link></Button>)}
       </div>
       <h1 className="mt-4 text-2xl font-bold">{isNew ? tr("مشروع جديد") : tr("تعديل المشروع")}</h1>
