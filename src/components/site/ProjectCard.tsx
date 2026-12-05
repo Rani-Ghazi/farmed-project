@@ -29,7 +29,7 @@ export function ProjectCard({ p }: {
           {loc && <div className="flex items-center gap-2 text-muted-foreground"><MapPin className="h-4 w-4 text-primary"/>{tr(loc)}</div>}
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2"><Wallet className="h-4 w-4 text-primary"/><b>{tr(formatMoney(p.estimated_cost, p.currency, lang))}</b></span>
-            <span className="flex items-center gap-1.5 text-muted-foreground"><Users className="h-4 w-4"/>{tr(formatNumber(p.beneficiaries, lang))}{tr("مستفيد")}</span>
+            <span className="flex items-center gap-1.5 text-muted-foreground"><Users className="h-4 w-4"/>{tr(formatNumber(p.beneficiaries, lang))}{" "}{tr("مستفيد")}</span>
           </div>
         </dl>
       </div>

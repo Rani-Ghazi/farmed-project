@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_authenticated/admin/requests/$id")({
             { property: "og:type", content: "website" },
             { name: "twitter:card", content: "summary" },
             { name: "robots", content: "noindex" },
-        ] }), match.search.lang ?? (match.search.adminLang ?? "ar")),
+        ] }), match.search.adminLang ?? "ar"),
     component: RequestDetail,
 });
 function RequestDetail() {

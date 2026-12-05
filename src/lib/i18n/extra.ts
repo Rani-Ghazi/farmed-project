@@ -1,5 +1,6 @@
 /** Authored translations for administrative UI, service questions and composed labels. */
 export const extraEnglish: Record<string, string> = {
+"محتوى الصفحات": "Page content",
 "رسالة ورؤية فارمد الهندسية ولماذا تعمل معنا الجهات والداعمون.": "Farmed Engineering's mission, vision and trusted partnerships.",
 "تسجيل دخول إدارة فارمد الهندسية.": "Farmed Engineering admin sign-in.",
 "تواصل مع فريق فارمد الهندسية بخصوص طلب أو دعم مشروع.": "Contact Farmed Engineering about requesting or supporting a project.",

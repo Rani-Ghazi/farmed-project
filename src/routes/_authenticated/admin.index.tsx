@@ -54,7 +54,7 @@ function Overview() {
       <div className="relative overflow-hidden rounded-3xl bg-ink-gradient p-8 text-ink-foreground shadow-glow">
         <h1 className="text-3xl font-extrabold">{tr("لوحة التحكم")}</h1>
         <p className="mt-2 text-ink-foreground/75">{tr("نظرة عامة على نشاط المنصة.")}</p>
-        {(d?.pending ?? 0) > 0 && <Link to="/admin/requests" className="mt-5 inline-flex rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground">{tr("لديك")}{tr(d?.pending)}{tr("طلبات جديدة بانتظار المراجعة ←")}</Link>}
+        {(d?.pending ?? 0) > 0 && <Link to="/admin/requests" className="mt-5 inline-flex rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground">{tr("لديك")}{" "}{tr(d?.pending)}{" "}{tr("طلبات جديدة بانتظار المراجعة ←")}</Link>}
       </div>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tr(cards.map((c) => (<Link key={c.l} to={c.to} className="group rounded-2xl border bg-card p-5 shadow-card lift hover:border-primary">

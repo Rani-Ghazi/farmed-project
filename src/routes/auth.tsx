@@ -19,7 +19,7 @@ export const Route = createFileRoute("/auth")({
             { property: "og:type", content: "website" },
             { name: "twitter:card", content: "summary" },
         ],
-    }), match.search.lang ?? (match.search.adminLang ?? "ar")),
+    }), match.search.adminLang ?? "ar"),
     component: Auth,
 });
 function Auth() {

@@ -34,6 +34,7 @@ export const getRouter = () => {
         const l = url.searchParams.get("lang");
         url.searchParams.delete("lang");
         if (!isPublicPath(url.pathname)) return url;
+        url.searchParams.delete("adminLang");
         url.pathname = withLang(url.pathname, isLang(l) ? l : current);
         return url;
       },

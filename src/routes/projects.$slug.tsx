@@ -103,7 +103,7 @@ function ProjectDetail() {
             </div>
             <div className="mt-4 flex gap-3 rounded-lg border bg-secondary p-5 text-sm">
               <Building2 className="h-5 w-5 shrink-0 text-primary"/>
-              <p className="leading-6 text-muted-foreground">{tr("يُدار هذا المشروع ويُنفّذ بواسطة")}<b className="text-foreground">{tr("فارمد الهندسية")}</b>{tr("، مع توثيق كامل للمراحل.")}<Link to="/contact" className="text-primary underline">{tr("تواصل معنا")}</Link>
+              <p className="leading-6 text-muted-foreground">{tr("يُدار هذا المشروع ويُنفّذ بواسطة")}{" "}<b className="text-foreground">{tr("فارمد الهندسية")}</b>{tr("، مع توثيق كامل للمراحل.")}<Link to="/contact" className="text-primary underline">{tr("تواصل معنا")}</Link>
               </p>
             </div>
           </aside>

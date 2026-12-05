@@ -127,7 +127,7 @@ function ServiceDialog({ service, onClose }: {
       <DialogContent dir={dir} className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
         <DialogHeader className="text-start"><DialogTitle>{service ? tr("تعديل الخدمة") : tr("خدمة جديدة")}</DialogTitle></DialogHeader>
         <div className="space-y-4">
-          <Field label={tr("اسم الخدمة *")}><Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}/></Field>
+          <Field label={tr("اسم الخدمة *")}><Input dir="rtl" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}/></Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={tr("نوع المشروع المرتبط")}>
               <Select value={form.project_type} onValueChange={(v) => setForm((f) => ({ ...f, project_type: v }))} dir={dir}>
@@ -137,8 +137,8 @@ function ServiceDialog({ service, onClose }: {
             </Field>
             <Field label={tr("الترتيب")}><Input type="number" dir="ltr" value={form.sort_order} onChange={(e) => setForm((f) => ({ ...f, sort_order: e.target.value }))}/></Field>
           </div>
-          <Field label={tr("وصف مختصر")}><Textarea rows={2} value={form.short_description} onChange={(e) => setForm((f) => ({ ...f, short_description: e.target.value }))}/></Field>
-          <Field label={tr("الوصف الكامل")}><Textarea rows={4} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}/></Field>
+          <Field label={tr("وصف مختصر")}><Textarea rows={2} dir="rtl" value={form.short_description} onChange={(e) => setForm((f) => ({ ...f, short_description: e.target.value }))}/></Field>
+          <Field label={tr("الوصف الكامل")}><Textarea rows={4} dir="rtl" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}/></Field>
           <h2 className="border-t pt-4 font-bold">{tr("المحتوى الإنجليزي")}</h2><Field label={tr("الاسم بالإنجليزية")}><Input dir="ltr" value={form.name_en} onChange={(e) => setForm((f) => ({ ...f, name_en: e.target.value }))} /></Field>
 <Field label={tr("الوصف المختصر بالإنجليزية")}><Textarea dir="ltr" value={form.short_description_en} onChange={(e) => setForm((f) => ({ ...f, short_description_en: e.target.value }))} /></Field>
 <Field label={tr("الوصف بالإنجليزية")}><Textarea dir="ltr" value={form.description_en} onChange={(e) => setForm((f) => ({ ...f, description_en: e.target.value }))} /></Field><Field label={tr("صورة الخدمة")}>

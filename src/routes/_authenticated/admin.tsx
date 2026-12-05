@@ -1,5 +1,5 @@
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
-import { localizeHead } from "@/lib/i18n/head";
+import { adminHead, localizeHead } from "@/lib/i18n/head";
 import { useI18n } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
@@ -10,12 +10,7 @@ import { Logo } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 export const Route = createFileRoute("/_authenticated/admin")({
-    head: ({ match }) => localizeHead(({
-        meta: [
-            { title: "لوحة التحكم — فارمد الهندسية" },
-            { name: "robots", content: "noindex" },
-        ],
-    }), match.search.lang ?? (match.search.adminLang ?? "ar")),
+    head: ({ match }) => adminHead("لوحة التحكم", match.search.adminLang ?? "ar"),
     component: AdminLayout,
 });
 const NAV = [

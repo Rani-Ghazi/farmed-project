@@ -38,7 +38,7 @@ function PortfolioAdmin() {
                       {!i.is_published && <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">{tr("مخفي")}</span>}
                     </div>
                     <h3 className="mt-2 font-bold">{tr(i.title)}</h3>{missingEn(i, ["title", "description"]) && <p className="mt-1 text-xs text-warning">{tr("الترجمة الإنجليزية غير مكتملة")}</p>}
-                    <p className="mt-1 text-sm text-muted-foreground">{i.location || "—"} · {tr(formatDate(i.completion_date, lang))} · {tr(formatNumber(i.beneficiaries, lang))}{tr("مستفيد")}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{i.location || "—"} · {tr(formatDate(i.completion_date, lang))} · {tr(formatNumber(i.beneficiaries, lang))}{" "}{tr("مستفيد")}</p>
                   </div>
                 </Link>)))}
             </div>)}

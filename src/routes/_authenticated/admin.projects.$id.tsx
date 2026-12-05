@@ -164,12 +164,9 @@ function ProjectEditor() {
       </div>
       <h1 className="mt-4 text-2xl font-bold">{isNew ? tr("مشروع جديد") : tr("تعديل المشروع")}</h1>
 
-      <div className="mt-8 space-y-6"><section className="space-y-4 border-t pt-6"><h2 className="font-bold">{tr("المحتوى الإنجليزي")}</h2><Field label={tr("العنوان بالإنجليزية")}><Input dir="ltr" value={form.title_en} onChange={set("title_en")} /></Field>
-<Field label={tr("الوصف المختصر بالإنجليزية")}><Textarea dir="ltr" value={form.short_description_en} onChange={set("short_description_en")} /></Field>
-<Field label={tr("الوصف بالإنجليزية")}><Textarea dir="ltr" value={form.description_en} onChange={set("description_en")} /></Field>
-<Field label={tr("سبب الحاجة بالإنجليزية")}><Textarea dir="ltr" value={form.need_reason_en} onChange={set("need_reason_en")} /></Field></section>
+      <div className="mt-8 space-y-6">
         <section className="space-y-4 rounded-lg border bg-card p-6 shadow-card">
-          <Field label={tr("عنوان المشروع *")}><Input value={form.title} onChange={set("title")}/></Field>
+          <Field label={tr("عنوان المشروع *")}><Input dir="rtl" value={form.title} onChange={set("title")}/></Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={tr("نوع المشروع")}>
               <Select value={form.project_type} onValueChange={(v) => setForm((f) => ({ ...f, project_type: v }))} dir={dir}>
@@ -184,10 +181,13 @@ function ProjectEditor() {
               </Select>
             </Field>
           </div>
-          <Field label={tr("وصف مختصر (يظهر في البطاقات)")}><Textarea rows={2} value={form.short_description} onChange={set("short_description")}/></Field>
-          <Field label={tr("الوصف الكامل")}><Textarea rows={5} value={form.description} onChange={set("description")}/></Field>
-          <Field label={tr("لماذا يحتاج المجتمع هذا المشروع؟")}><Textarea rows={3} value={form.need_reason} onChange={set("need_reason")}/></Field>
-        </section>
+          <Field label={tr("وصف مختصر (يظهر في البطاقات)")}><Textarea rows={2} dir="rtl" value={form.short_description} onChange={set("short_description")}/></Field>
+          <Field label={tr("الوصف الكامل")}><Textarea rows={5} dir="rtl" value={form.description} onChange={set("description")}/></Field>
+          <Field label={tr("لماذا يحتاج المجتمع هذا المشروع؟")}><Textarea rows={3} dir="rtl" value={form.need_reason} onChange={set("need_reason")}/></Field>
+        </section><section className="space-y-4 border-t pt-6"><h2 className="font-bold">{tr("المحتوى الإنجليزي")}</h2><Field label={tr("العنوان بالإنجليزية")}><Input dir="ltr" value={form.title_en} onChange={set("title_en")} /></Field>
+<Field label={tr("الوصف المختصر بالإنجليزية")}><Textarea dir="ltr" value={form.short_description_en} onChange={set("short_description_en")} /></Field>
+<Field label={tr("الوصف بالإنجليزية")}><Textarea dir="ltr" value={form.description_en} onChange={set("description_en")} /></Field>
+<Field label={tr("سبب الحاجة بالإنجليزية")}><Textarea dir="ltr" value={form.need_reason_en} onChange={set("need_reason_en")} /></Field></section>
 
         <section className="space-y-4 rounded-lg border bg-card p-6 shadow-card">
           <h2 className="font-bold">{tr("الموقع والأرقام")}</h2>

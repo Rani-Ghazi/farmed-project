@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { Field } from "@/components/site/SupportDialog";
 import { FileInput } from "@/components/site/FileInput";
@@ -16,9 +17,9 @@ function Pills({ options, value, onChange }: {
 }) {
     const { tr, lang, dir } = useI18n();
     return (<div className="flex flex-wrap gap-2" role="radiogroup">
-      {tr(options.map((o) => (<button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)} className={cn("rounded-md border px-4 py-2 text-sm font-medium transition-colors", value === o.value ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:border-primary")}>
+      {tr(options.map((o) => (<Button variant="outline" key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)} className={cn("rounded-md border px-4 py-2 text-sm font-medium transition-colors", value === o.value ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:border-primary")}>
           {tr(o.label)}
-        </button>)))}
+        </Button>)))}
     </div>);
 }
 const YES_NO = [{ value: "yes", label: "نعم" }, { value: "no", label: "لا" }];

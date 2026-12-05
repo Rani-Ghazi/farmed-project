@@ -1,5 +1,5 @@
 import { useI18n } from "@/lib/i18n";
-import { useState } from "react";
+import { Children, cloneElement, isValidElement, useId, useState, type ReactElement } from "react";
 import { CheckCircle2, HeartHandshake, Loader2 } from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -88,9 +88,9 @@ export function SupportDialog({ projectId, projectTitle }: {
               </Field>
               <Field label={tr("طريقة التواصل المفضلة")}>
                 <div className="flex flex-wrap gap-2">
-                  {tr(CONTACT_METHODS.map((m) => (<button type="button" key={m.value} onClick={() => setForm((f) => ({ ...f, contact_method: m.value }))} className={`rounded-md border px-3 py-2 text-sm ${form.contact_method === m.value ? "border-primary bg-primary-soft text-primary" : ""}`}>
+                  {tr(CONTACT_METHODS.map((m) => (<Button variant="outline" type="button" key={m.value} onClick={() => setForm((f) => ({ ...f, contact_method: m.value }))} className={`rounded-md border px-3 py-2 text-sm ${form.contact_method === m.value ? "border-primary bg-primary-soft text-primary" : ""}`}>
                       {tr(m.label)}
-                    </button>)))}
+                    </Button>)))}
                 </div>
               </Field>
               <Field label={tr("رسالتك")}><Textarea rows={3} value={form.message} onChange={set("message")}/></Field>
@@ -108,11 +108,18 @@ export function Field({ label, error, hint, children }: {
     hint?: string;
     children: React.ReactNode;
 }) {
-    const { tr, lang, dir } = useI18n();
-    return (<div className="space-y-1.5">
-      <Label className="text-sm font-semibold">{tr(label)}</Label>
-      {tr(children)}
-      {hint && !error && <p className="text-xs text-muted-foreground">{tr(hint)}</p>}
-      {error && <p className="text-xs font-medium text-destructive">{tr(error)}</p>}
+    const { tr } = useI18n();
+    const id = useId();
+    const fields = Children.map(children, (child) => {
+      if (isValidElement(child) && (child.type === Input || child.type === Textarea)) {
+        return cloneElement(child as ReactElement<{ id?: string; "aria-describedby"?: string }>, { id, ...(hint || error ? { "aria-describedby": `${id}-help` } : {}) });
+      }
+      return child;
+    });
+    return (<div className="space-y-1.5" role="group" aria-label={tr(label)}>
+      <Label htmlFor={id} className="text-sm font-semibold">{tr(label)}</Label>
+      {fields}
+      {hint && !error && <p id={`${id}-help`} className="text-xs text-muted-foreground">{tr(hint)}</p>}
+      {error && <p id={`${id}-help`} className="text-xs font-medium text-destructive">{tr(error)}</p>}
     </div>);
 }

@@ -153,11 +153,9 @@ function PortfolioEditor() {
       </div>
       <h1 className="mt-4 text-2xl font-bold">{isNew ? tr("مشروع مكتمل جديد") : tr("تعديل المشروع المكتمل")}</h1>
 
-      <div className="mt-8 space-y-6"><section className="space-y-4 border-t pt-6"><h2 className="font-bold">{tr("المحتوى الإنجليزي")}</h2><Field label={tr("العنوان بالإنجليزية")}><Input dir="ltr" value={form.title_en} onChange={set("title_en")} /></Field>
-<Field label={tr("الموقع بالإنجليزية")}><Input dir="ltr" value={form.location_en} onChange={set("location_en")} /></Field>
-<Field label={tr("الوصف بالإنجليزية")}><Textarea dir="ltr" value={form.description_en} onChange={set("description_en")} /></Field></section>
+      <div className="mt-8 space-y-6">
         <section className="space-y-4 rounded-lg border bg-card p-6 shadow-card">
-          <Field label={tr("اسم المشروع *")}><Input value={form.title} onChange={set("title")}/></Field>
+          <Field label={tr("اسم المشروع *")}><Input dir="rtl" value={form.title} onChange={set("title")}/></Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={tr("نوع المشروع")}>
               <Select value={form.project_type} onValueChange={(v) => setForm((f) => ({ ...f, project_type: v }))} dir={dir}>
@@ -165,13 +163,15 @@ function PortfolioEditor() {
                 <SelectContent>{tr(PROJECT_TYPES.map((t) => <SelectItem key={t.value} value={t.value}>{tr(t.label)}</SelectItem>))}</SelectContent>
               </Select>
             </Field>
-            <Field label={tr("الموقع")}><Input value={form.location} onChange={set("location")} placeholder={tr("مثال: قرية ...، محلية ...، ولاية ...")}/></Field>
+            <Field label={tr("الموقع")}><Input dir="rtl" value={form.location} onChange={set("location")} placeholder={tr("مثال: قرية ...، محلية ...، ولاية ...")}/></Field>
             <Field label={tr("تاريخ الإكمال")}><Input type="date" dir="ltr" value={form.completion_date} onChange={set("completion_date")}/></Field>
             <Field label={tr("عدد المستفيدين")}><Input type="number" min={0} dir="ltr" value={form.beneficiaries} onChange={set("beneficiaries")}/></Field>
             <Field label={tr("تكلفة المشروع ($) — اختياري")}><Input type="number" min={0} dir="ltr" value={form.cost} onChange={set("cost")}/></Field>
           </div>
-          <Field label={tr("الوصف")}><Textarea rows={4} value={form.description} onChange={set("description")}/></Field>
-        </section>
+          <Field label={tr("الوصف")}><Textarea rows={4} dir="rtl" value={form.description} onChange={set("description")}/></Field>
+        </section><section className="space-y-4 border-t pt-6"><h2 className="font-bold">{tr("المحتوى الإنجليزي")}</h2><Field label={tr("العنوان بالإنجليزية")}><Input dir="ltr" value={form.title_en} onChange={set("title_en")} /></Field>
+<Field label={tr("الموقع بالإنجليزية")}><Input dir="ltr" value={form.location_en} onChange={set("location_en")} /></Field>
+<Field label={tr("الوصف بالإنجليزية")}><Textarea dir="ltr" value={form.description_en} onChange={set("description_en")} /></Field></section>
 
         <section className="space-y-5 rounded-lg border bg-card p-6 shadow-card">
           <h2 className="font-bold">{tr("الوسائط")}</h2>

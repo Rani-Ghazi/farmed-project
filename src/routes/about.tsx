@@ -1,3 +1,6 @@
+import { pageText } from "@/lib/i18n/page-content";
+import { useQuery } from "@tanstack/react-query";
+import { settingsQuery } from "@/lib/queries";
 import { localizeHead } from "@/lib/i18n/head";
 import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -25,22 +28,23 @@ const WHY = [
 ];
 function About() {
     const { tr, lang, dir } = useI18n();
+    const siteSettings = useQuery(settingsQuery);
     return (<SiteLayout>
       <PageHeader eyebrow={tr("من نحن")} title={tr("فارمد الهندسية")} description={tr("شركة هندسية سودانية تعمل في تنفيذ مشاريع المياه والطاقة والمشاريع التنموية والإنسانية.")}/>
       <section className="container mx-auto grid max-w-6xl items-start gap-12 px-4 py-16 md:grid-cols-2">
         <div>
           <SectionHeading title={tr("نبذة عن الشركة")}/>
-          <p className="mt-4 leading-8 text-muted-foreground">{tr("تأسست فارمد الهندسية لتكون حلقة وصل بين المجتمعات التي تحتاج إلى خدمات أساسية كالمياه والطاقة، والداعمين الراغبين في إحداث أثر حقيقي. نتولى دراسة الطلبات وتصميم الحلول وتنفيذها ومتابعتها بعد التسليم.")}</p>
+          <p className="mt-4 leading-8 text-muted-foreground">{pageText(siteSettings.data?.content_translations, "aboutOverview", lang, tr("تأسست فارمد الهندسية لتكون حلقة وصل بين المجتمعات التي تحتاج إلى خدمات أساسية كالمياه والطاقة، والداعمين الراغبين في إحداث أثر حقيقي. نتولى دراسة الطلبات وتصميم الحلول وتنفيذها ومتابعتها بعد التسليم."))}</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="rounded-lg border bg-card p-5 shadow-card">
               <Target className="h-6 w-6 text-accent"/>
               <h3 className="mt-3 font-bold">{tr("رسالتنا")}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{tr("توفير حلول هندسية مستدامة للمياه والطاقة تحسّن حياة المجتمعات وتحفظ كرامتها.")}</p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{pageText(siteSettings.data?.content_translations, "aboutMission", lang, tr("توفير حلول هندسية مستدامة للمياه والطاقة تحسّن حياة المجتمعات وتحفظ كرامتها."))}</p>
             </div>
             <div className="rounded-lg border bg-card p-5 shadow-card">
               <Eye className="h-6 w-6 text-accent"/>
               <h3 className="mt-3 font-bold">{tr("رؤيتنا")}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{tr("أن يصل الماء النظيف والطاقة إلى كل مجتمع في السودان عبر شراكات موثوقة.")}</p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{pageText(siteSettings.data?.content_translations, "aboutVision", lang, tr("أن يصل الماء النظيف والطاقة إلى كل مجتمع في السودان عبر شراكات موثوقة."))}</p>
             </div>
           </div>
         </div>

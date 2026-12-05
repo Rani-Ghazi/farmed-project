@@ -44,7 +44,7 @@ function ServiceDetail() {
           <PageHeader eyebrow={tr("خدماتنا")} title={tr((pick(q.data.service, "name", lang) ?? ""))} description={tr(pick(q.data.service, "short_description", lang) ?? undefined)}/>
           <section className="container mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-5">
             <div className="md:col-span-3">
-              <p className="whitespace-pre-line text-lg leading-9 text-muted-foreground">{tr((pick(q.data.service, "description", lang) ?? ""))}</p>
+              <p className="whitespace-pre-line text-lg leading-9 text-muted-foreground">{tr((pick(q.data.service, "description", lang) ?? pick(q.data.service, "short_description", lang) ?? ""))}</p>
               <Button asChild className="mt-8"><Link to="/request">{tr("اطلب هذه الخدمة")}</Link></Button>
             </div>
             <MediaImage path={q.data.service.image_url} alt={tr((pick(q.data.service, "name", lang) ?? ""))} className="aspect-[4/3] w-full rounded-lg md:col-span-2"/>

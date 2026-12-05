@@ -1,3 +1,4 @@
+import { pageText } from "@/lib/i18n/page-content";
 import { localizeHead } from "@/lib/i18n/head";
 import { pick, useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -12,7 +13,7 @@ import { EmptyState, ErrorState, LoadingState, SectionHeading } from "@/componen
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { MediaImage } from "@/components/site/media";
 import { ContactBlock } from "@/components/site/ContactBlock";
-import { portfolioQuery, publicProjectsQuery, servicesQuery } from "@/lib/queries";
+import { portfolioQuery, publicProjectsQuery, servicesQuery, settingsQuery } from "@/lib/queries";
 import { formatDate, projectTypeLabel } from "@/lib/constants";
 export const Route = createFileRoute("/")({
     head: ({ match }) => localizeHead(({
@@ -37,6 +38,7 @@ const STEPS = [
 function Home() {
     const { tr, lang, dir } = useI18n();
     const services = useQuery(servicesQuery);
+    const siteSettings = useQuery(settingsQuery);
     const projects = useQuery(publicProjectsQuery);
     const portfolio = useQuery(portfolioQuery);
     const featured = (projects.data ?? []).filter((p) => p.status !== "completed").sort((a, b) => Number(b.is_featured) - Number(a.is_featured)).slice(0, 3);
@@ -51,7 +53,7 @@ function Home() {
             <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-7xl">{tr("مياه نظيفة وطاقة مستدامة")}<br />
               <span className="text-accent">{tr("لكل مجتمع في السودان")}</span>
             </h1>
-            <p className="mt-6 text-lg leading-8 text-ink-foreground/80">{tr("فارمد الهندسية تصمّم وتنفّذ مشاريع المبردات الحرارية وحفر الآبار وأنظمة الطاقة الشمسية، وتربط الجهات المحتاجة بالداعمين عبر منصة واضحة وشفافة.")}</p>
+            <p className="mt-6 text-lg leading-8 text-ink-foreground/80">{pageText(siteSettings.data?.content_translations, "homeLead", lang, tr("فارمد الهندسية تصمّم وتنفّذ مشاريع المبردات الحرارية وحفر الآبار وأنظمة الطاقة الشمسية، وتربط الجهات المحتاجة بالداعمين عبر منصة واضحة وشفافة."))}</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button asChild size="lg" variant="accent" className="h-13 px-8 text-base shadow-glow"><Link to="/request">{tr("اطلب مشروعاً")}</Link></Button>
               <Button asChild size="lg" variant="heroOutline" className="h-13 px-8 text-base"><Link to="/projects">{tr("استعرض المشاريع")}</Link></Button>

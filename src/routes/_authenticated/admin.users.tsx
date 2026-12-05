@@ -76,7 +76,7 @@ function Users() {
                     <ShieldCheck className="h-5 w-5 text-primary"/>
                     <div>
                       <p className="font-semibold" dir="ltr">{tr(a.email)}</p>
-                      <p className="text-xs text-muted-foreground">{tr("منذ")}{tr(formatDate(a.created_at, lang))}</p>
+                      <p className="text-xs text-muted-foreground">{tr("منذ")}{" "}{tr(formatDate(a.created_at, lang))}</p>
                     </div>
                   </div>
                   <AlertDialog>

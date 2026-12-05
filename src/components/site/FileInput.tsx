@@ -30,7 +30,7 @@ export function FileInput({ accept, files, onChange, maxMb = MAX_DOC_MB, multipl
         onChange(next);
     }
     return (<div>
-      <Button variant="ghost" type="button" onClick={() => ref.current?.click()} className="flex w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed bg-secondary/50 p-6 text-sm text-muted-foreground hover:border-primary">
+      <Button variant="ghost" type="button" onClick={() => ref.current?.click()} className="flex h-auto w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed bg-secondary/50 p-6 text-sm text-muted-foreground hover:border-primary">
         <Upload className="h-6 w-6"/> {tr(label)}
         <span className="text-xs">{dicts[lang].files.max(maxMb)}</span>
       </Button>

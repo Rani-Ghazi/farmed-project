@@ -48,7 +48,7 @@ function Projects() {
                     </div>
                     <h3 className="mt-2 font-bold leading-snug">{tr(p.title)}</h3>{missingEn(p, ["title", "description"]) && <p className="mt-1 text-xs text-warning">{tr("الترجمة الإنجليزية غير مكتملة")}</p>}
                     <p className="mt-1 text-sm text-muted-foreground">{[p.village, p.locality, p.state].filter(Boolean).join(tr("، ")) || "—"}</p>
-                    <p className="mt-2 text-sm"><b>{tr(formatMoney(p.estimated_cost, p.currency, lang))}</b> · {tr(formatNumber(p.beneficiaries, lang))}{tr("مستفيد")}</p>
+                    <p className="mt-2 text-sm"><b>{tr(formatMoney(p.estimated_cost, p.currency, lang))}</b> · {tr(formatNumber(p.beneficiaries, lang))}{" "}{tr("مستفيد")}</p>
                   </div>
                 </Link>)))}
             </div>)}
