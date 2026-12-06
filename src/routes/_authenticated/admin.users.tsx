@@ -71,11 +71,11 @@ function Users() {
         {q.isLoading ? <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-primary"/></div>
             : !q.data?.length ? <EmptyState title={tr("لا يوجد مديرون")}/>
                 : (<ul className="divide-y rounded-lg border bg-card shadow-card">
-              {tr(q.data.map((a) => (<li key={a.user_id} className="flex items-center justify-between gap-3 p-4">
-                  <div className="flex items-center gap-3">
-                    <ShieldCheck className="h-5 w-5 text-primary"/>
+              {tr(q.data.map((a) => (<li key={a.user_id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <ShieldCheck className="h-5 w-5 shrink-0 text-primary"/>
                     <div>
-                      <p className="font-semibold" dir="ltr">{tr(a.email)}</p>
+                      <p className="truncate font-semibold" dir="ltr">{tr(a.email)}</p>
                       <p className="text-xs text-muted-foreground">{tr("منذ")}{" "}{tr(formatDate(a.created_at, lang))}</p>
                     </div>
                   </div>

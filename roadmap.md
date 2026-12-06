@@ -10,7 +10,7 @@
 - [x] Final report to user
 
 ## Bilingual platform
-- [ ] Connect language switching, persistence, language URLs and directions.
-- [ ] Translate public pages, forms, dynamic questions and all admin screens.
-- [ ] Add bilingual content editing and untranslated-content indicators.
-- [ ] Verify language switching, retained form input, saved content and mobile layouts.
+- [x] Connect language switching, persistence, language URLs and directions.
+- [x] Translate public pages, forms, dynamic questions and all admin screens.
+- [x] Add bilingual content editing and untranslated-content indicators.
+- [x] Verify language switching, retained form input, saved content and mobile layouts.
