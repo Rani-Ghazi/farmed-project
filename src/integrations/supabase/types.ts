@@ -620,7 +620,7 @@ export type Database = {
         }[]
       }
       recalc_project_funding: { Args: { _project: string }; Returns: undefined }
-      record_visit: { Args: { _visitor: string }; Returns: undefined }
+      record_visit: { Args: { p_visitor_id: string }; Returns: undefined }
       revoke_admin: { Args: { _user_id: string }; Returns: undefined }
       visitor_stats: {
         Args: Record<PropertyKey, never>
