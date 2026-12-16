@@ -158,6 +158,20 @@ function RootComponent() {
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => {
+    // Anonymous unique-visitor tracking: a random browser id, recorded at most once per day.
+    if (!isPublicPath(pathname)) return;
+    try {
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Khartoum" }).format(new Date());
+      if (localStorage.getItem("visitorDay") === today) return;
+      let id = localStorage.getItem("visitorId");
+      if (!id) { id = crypto.randomUUID(); localStorage.setItem("visitorId", id); }
+      void supabase.rpc("record_visit", { _visitor: id }).then(({ error }) => {
+        if (!error) localStorage.setItem("visitorDay", today);
+      });
+    } catch { /* storage unavailable */ }
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>

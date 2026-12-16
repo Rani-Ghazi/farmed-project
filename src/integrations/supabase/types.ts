@@ -620,7 +620,12 @@ export type Database = {
         }[]
       }
       recalc_project_funding: { Args: { _project: string }; Returns: undefined }
+      record_visit: { Args: { _visitor: string }; Returns: undefined }
       revoke_admin: { Args: { _user_id: string }; Returns: undefined }
+      visitor_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: { month: number; today: number; total: number }[]
+      }
     }
     Enums: {
       app_role: "admin"
