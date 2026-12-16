@@ -2,7 +2,7 @@ import { adminHead } from "@/lib/i18n/head";
 import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CheckCircle2, ClipboardList, FolderKanban, HandHeart, Images, Loader2, Wrench } from "lucide-react";
+import { CalendarDays, CalendarRange, CheckCircle2, ClipboardList, FolderKanban, HandHeart, Images, Loader2, Users, Wrench } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { requestStatusLabel } from "@/lib/constants";
 import { StatusBadge } from "@/components/site/common";
@@ -33,9 +33,11 @@ function Overview() {
                 count("donor_requests"),
                 count("portfolio_items"),
             ]);
+            const { data: visits } = await supabase.rpc("visitor_stats");
+            const visitors = visits?.[0] ?? { today: 0, month: 0, total: 0 };
             const { data: recent } = await supabase.from("project_requests").select("id,org_name,project_type,status,created_at").order("created_at", { ascending: false }).limit(5);
             const { data: recentDonors } = await supabase.from("donor_requests").select("id,full_name,status,created_at").order("created_at", { ascending: false }).limit(5);
-            return { total, pending, approved, active, completed, donors, portfolio, recent: recent ?? [], recentDonors: recentDonors ?? [] };
+            return { total, pending, approved, active, completed, donors, portfolio, visitors, recent: recent ?? [], recentDonors: recentDonors ?? [] };
         },
     });
     if (q.isLoading)
@@ -65,6 +67,23 @@ function Overview() {
             <p className="mt-2 text-sm text-muted-foreground">{tr(c.l)}</p>
           </Link>)))}
       </div>
+
+      <section className="mt-10">
+        <h2 className="font-bold">{tr("زوار الموقع")}</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {tr([
+            { l: "زوار اليوم", v: d?.visitors.today, icon: CalendarDays },
+            { l: "زوار هذا الشهر", v: d?.visitors.month, icon: CalendarRange },
+            { l: "إجمالي الزوار", v: d?.visitors.total, icon: Users },
+        ].map((c) => (<div key={c.l} className="rounded-2xl border bg-card p-5 shadow-card">
+              <div className="flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gradient text-primary-foreground"><c.icon className="h-5 w-5"/></span>
+                <span className="font-display text-3xl font-bold">{Number(c.v ?? 0)}</span>
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground">{tr(c.l)}</p>
+            </div>)))}
+        </div>
+      </section>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <section className="rounded-2xl border bg-card p-6 shadow-card">

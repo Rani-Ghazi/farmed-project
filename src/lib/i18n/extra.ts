@@ -91,4 +91,5 @@ export const extraEnglish: Record<string, string> = {
 "الوصف بالإنجليزية": "English description", "سبب الحاجة بالإنجليزية": "English reason for need", "الموقع بالإنجليزية": "English location",
 "العنوان البريدي بالإنجليزية": "English address", "الترجمة الإنجليزية غير مكتملة": "English translation incomplete",
 "المحتوى الإنجليزي": "English content", "العربية": "Arabic", "اللغة": "Language",
+"زوار الموقع": "Site visitors", "زوار اليوم": "Today's visitors", "زوار هذا الشهر": "This month's visitors", "إجمالي الزوار": "Total visitors",
 };
