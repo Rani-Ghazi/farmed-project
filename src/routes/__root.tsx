@@ -167,7 +167,7 @@ function RootComponent() {
       if (localStorage.getItem("visitorDay") === today) return;
       let id = localStorage.getItem("visitorId");
       if (!id) { id = crypto.randomUUID(); localStorage.setItem("visitorId", id); }
-      void supabase.rpc("record_visit", { _visitor: id }).then(({ error }) => {
+      void supabase.rpc("record_visit", { p_visitor_id: id }).then(({ error }) => {
         if (!error) localStorage.setItem("visitorDay", today);
       });
     } catch { /* storage unavailable */ }
